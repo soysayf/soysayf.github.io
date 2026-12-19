@@ -1,5 +1,3 @@
-﻿# Replace soysayf with your GitHub username.
-# Repo must be named soysayf.github.io for the root URL, otherwise use https://soysayf.github.io/REPO/
 baseURL: "https://soysayf.github.io/"
 languageCode: en-us
 title: "CyberLog"
@@ -19,7 +17,7 @@ params:
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
   homeInfoParams:
-    Title: "Hey, I'm Mazen ðŸ‘‹"
+    Title: "Hey, I'm Mazen"
     Content: "Notes on cybersecurity: CTF write-ups, tooling, and things I learn along the way."
   socialIcons:
     - name: github
