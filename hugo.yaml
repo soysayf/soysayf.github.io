@@ -1,6 +1,6 @@
 baseURL: "https://soysayf.github.io/"
 languageCode: en-us
-title: "Sayf"
+title: "soysayf"
 pagination:
   pagerSize: 8
 enableRobotsTXT: true
@@ -11,7 +11,7 @@ taxonomies:
 
 params:
   description: "soysayf - Cybersecurity Analyst. Write-ups, CTFs and research notes."
-  tagline: "(soysayf)"
+  tagline: "(Sayf)"
   avatar: /img/avatar.webp
   social:
     - { name: github, url: "https://github.com/soysayf" }
