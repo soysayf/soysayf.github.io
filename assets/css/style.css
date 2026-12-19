@@ -59,3 +59,5 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5rem}
 .prose img[alt=pageicon]{width:120px;display:block}
 .prose img[alt=icon]{width:64px;height:64px;object-fit:contain;display:block;margin:.5rem 0}
 .prose table{border-collapse:collapse}.prose td,.prose th{border:1px solid var(--line);padding:.35rem .7rem}
+
+.toggle{margin:.4rem 0}.toggle summary{cursor:pointer;font-weight:600;color:var(--head);padding:.3rem 0}.toggle summary strong{font-weight:600}.toggle>div{padding-left:1.2rem}
