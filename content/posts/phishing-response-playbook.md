@@ -2,7 +2,7 @@
 title: "Break the Genjutsu: Phishing Response Playbook"
 icon: /img/btl1/page-ph.png
 date: 2026-12-19
-categories: ["Notes", "BTL1 Notes"]
+categories: ["notes", "notes-blue-teaming", "btl1-notes"]
 tags: ["btl1", "phishing"]
 summary: "A step-by-step playbook for analyzing a phishing email: email, web and file artifacts, then defensive measures."
 ---

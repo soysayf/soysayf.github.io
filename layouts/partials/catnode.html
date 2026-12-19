@@ -1,0 +1,16 @@
+{{ $node := .node }}{{ $all := .all }}
+{{ $subs := where $all.ByWeight "Params.parent" (path.Base $node.RelPermalink) }}
+{{ $posts := $node.Pages }}
+{{ range $subs }}{{ $posts = complement .Pages $posts }}{{ end }}
+<details class="cat">
+  <summary>
+    {{ partial "folder.html" }}
+    <a href="{{ $node.RelPermalink }}">{{ $node.Title }}</a>
+    <span>{{ with len $subs }}{{ . }} {{ if eq . 1 }}category{{ else }}categories{{ end }}, {{ end }}{{ len $node.Pages }} {{ if eq (len $node.Pages) 1 }}post{{ else }}posts{{ end }}</span>
+  </summary>
+  <ul>
+    {{ range $subs }}<li class="branch">{{ partial "catnode.html" (dict "node" . "all" $all) }}</li>{{ end }}
+    {{ range $posts }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    {{ if and (not $subs) (not $posts) }}<li class="empty">No posts yet</li>{{ end }}
+  </ul>
+</details>

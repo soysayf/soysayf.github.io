@@ -2,7 +2,7 @@
 <article class="post">
   <h1 class="page-title">{{ with .Params.icon }}<img class="title-icon" src="{{ . | relURL }}" alt="">{{ end }}<span>{{ .Title }}</span></h1>
   {{ if eq .Section "posts" }}
-  <div class="meta">🕒 {{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read{{ with .Params.categories }} · {{ range . }}<a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a> {{ end }}{{ end }}</div>
+  <div class="meta">🕒 {{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read{{ with .GetTerms "categories" }} · {{ range $i, $c := . }}{{ if $i }} › {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Title }}</a>{{ end }}{{ end }}</div>
   {{ end }}
   <div class="prose">{{ .Content }}</div>
   {{ with .Params.tags }}<div class="tags">{{ range . }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}</div>{{ end }}
