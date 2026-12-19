@@ -61,3 +61,5 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5rem}
 .prose table{border-collapse:collapse}.prose td,.prose th{border:1px solid var(--line);padding:.35rem .7rem}
 
 .toggle{margin:.4rem 0}.toggle summary{cursor:pointer;font-weight:600;color:var(--head);padding:.3rem 0}.toggle summary strong{font-weight:600}.toggle>div{padding-left:1.2rem}
+
+.post .page-title{display:flex;align-items:center;gap:1rem;line-height:1.3}.title-icon{height:72px;width:auto;flex:none}

@@ -1,185 +1,148 @@
 ---
 title: "Break the Genjutsu: Phishing Response Playbook"
+icon: /img/btl1/page-ph.png
 date: 2026-12-19
 categories: ["Notes", "BTL1 Notes"]
 tags: ["btl1", "phishing"]
 summary: "A step-by-step playbook for analyzing a phishing email: email, web and file artifacts, then defensive measures."
 ---
 
-![pageicon](/img/btl1/page-ph.png)
-
 ## Email Artifacts
 
-{{< toggle "Brief description of how the email looks, and what it is trying to do." >}}
+- **Brief description of how the email looks, and what it is trying to do.**
 
-![icon](/img/btl1/sharingan.gif)
+  ![icon](/img/btl1/sharingan.gif)
 
-> Open the email and read it quickly. Pick one category and write a short sentence.
->
-> - Recon → wants a reply or just says hello (no link, no file)
-> - Credential Harvester → asks you to click a link and log in
-> - Malicious Attachment → has a file to open and scares you into clicking it
-> - Spam → random ads, bitcoin, newsletter or “make money”
+  > Open the email and read it quickly. Pick one category and write a short sentence.
+  >
+  > - Recon → wants a reply or just says hello (no link, no file)
+  > - Credential Harvester → asks you to click a link and log in
+  > - Malicious Attachment → has a file to open and scares you into clicking it
+  > - Spam → random ads, bitcoin, newsletter or “make money”
 
-{{< /toggle >}}
+- **What is the sending address?**
+- **What is the subject line?**
+- **Who are the recipients?**
 
-{{< toggle "What is the sending address?" >}}
-{{< /toggle >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-{{< toggle "What is the subject line?" >}}
-{{< /toggle >}}
+  > Copy exactly what is in the From, Subject and To lines at the top.
 
-{{< toggle "Who are the recipients?" >}}
+- **What is the reply-to address? (if present)**
 
-![icon](/img/btl1/sharingan.gif)
+  ![icon](/img/btl1/sharingan.gif)
 
-> Copy exactly what is in the From, Subject and To lines at the top.
+  > Check full headers for Reply-To. If none, write “none”.
 
-{{< /toggle >}}
+- **What is the date and time the email was sent? (convert from your timezone to UTC)**
 
-{{< toggle "What is the reply-to address? (if present)" >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-![icon](/img/btl1/sharingan.gif)
+  > Find the Date line in headers, then use Google “time to UTC converter”.
 
-> Check full headers for Reply-To. If none, write “none”.
+- **What is the sending server IP?**
 
-{{< /toggle >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-{{< toggle "What is the date and time the email was sent? (convert from your timezone to UTC)" >}}
+  > Right-click email → View full headers / message source. Scroll to bottom Received lines and take the first “from” IP.
 
-![icon](/img/btl1/sharingan.gif)
+- **What is the reverse DNS result of the IP?**
 
-> Find the Date line in headers, then use Google “time to UTC converter”.
+  ![icon](/img/btl1/sharingan.gif)
 
-{{< /toggle >}}
+  > Copy the IP → go to [WhatIsMyIPAddress](https://www.whatismyipaddress.com/reverse-ip) → paste and search.
 
-{{< toggle "What is the sending server IP?" >}}
+- **What analysis have you done?**
 
-![icon](/img/btl1/sharingan.gif)
+  ![icon](/img/btl1/sharingan.gif)
 
-> Right-click email → View full headers / message source. Scroll to bottom Received lines and take the first “from” IP.
-
-{{< /toggle >}}
-
-{{< toggle "What is the reverse DNS result of the IP?" >}}
-
-![icon](/img/btl1/sharingan.gif)
-
-> Copy the IP → go to [WhatIsMyIPAddress](https://www.whatismyipaddress.com/reverse-ip) → paste and search.
-
-{{< /toggle >}}
-
-{{< toggle "What analysis have you done?" >}}
-
-![icon](/img/btl1/sharingan.gif)
-
-> Copy the email header → go to [MXToolbox](https://mxtoolbox.com/EmailHeaders.aspx) → paste and analyze. Write what you see.
-
-{{< /toggle >}}
+  > Copy the email header → go to [MXToolbox](https://mxtoolbox.com/EmailHeaders.aspx) → paste and analyze. Write what you see.
 
 ---
 
 ## Web Artifacts
 
-{{< toggle "What is the full URL?" >}}
+- **What is the full URL?**
 
-![icon](/img/btl1/sharingan.gif)
+  ![icon](/img/btl1/sharingan.gif)
 
-> Hover over every blue link (do NOT click) → right-click → Copy link address.
+  > Hover over every blue link (do NOT click) → right-click → Copy link address.
 
-{{< /toggle >}}
+- **What is the root domain?**
 
-{{< toggle "What is the root domain?" >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-![icon](/img/btl1/sharingan.gif)
+  > Take only the main part (example: `amazonupdates.sytes.net` → root = `sytes.net`).
 
-> Take only the main part (example: `amazonupdates.sytes.net` → root = `sytes.net`).
+- **What analysis have you done?**
 
-{{< /toggle >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-{{< toggle "What analysis have you done?" >}}
-
-![icon](/img/btl1/sharingan.gif)
-
-> Paste the URL into one or more of these:
->
-> - URLScan
-> - VirusTotal (URL tab)
-> - AbuseIPDB
-> - URLHaus
-> - URL2PNG (screenshot)
->
-> Write what you see.
-
-{{< /toggle >}}
+  > Paste the URL into one or more of these:
+  >
+  > - URLScan
+  > - VirusTotal (URL tab)
+  > - AbuseIPDB
+  > - URLHaus
+  > - URL2PNG (screenshot)
+  >
+  > Write what you see.
 
 ---
 
 ## File Artifacts
 
-{{< toggle "What is the full file name, including file type?" >}}
+- **What is the full file name, including file type?**
 
-![icon](/img/btl1/sharingan.gif)
+  ![icon](/img/btl1/sharingan.gif)
 
-> Right-click attachment → Properties → copy the exact name.
+  > Right-click attachment → Properties → copy the exact name.
 
-{{< /toggle >}}
+- **What is the SHA256 hash value of the file?**
 
-{{< toggle "What is the SHA256 hash value of the file?" >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-![icon](/img/btl1/sharingan.gif)
+  > Save the file safely (sandbox) → go to VirusTotal → File tab → upload → copy the SHA256 number.
+  >
+  > Or use the command `Get-FileHash <file> -Algorithm SHA256`
 
-> Save the file safely (sandbox) → go to VirusTotal → File tab → upload → copy the SHA256 number.
->
-> Or use the command `Get-FileHash <file> -Algorithm SHA256`
+- **What analysis have you done?**
 
-{{< /toggle >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-{{< toggle "What analysis have you done?" >}}
-
-![icon](/img/btl1/sharingan.gif)
-
-> Import the file into one or more of these:
->
-> - Talos Intelligence
-> - VirusTotal
-> - Joe's Sandbox
-> - Hybrid Analysis
->
-> Write the result.
-
-{{< /toggle >}}
+  > Import the file into one or more of these:
+  >
+  > - Talos Intelligence
+  > - VirusTotal
+  > - Joe's Sandbox
+  > - Hybrid Analysis
+  >
+  > Write the result.
 
 ---
 
 ## Defensive Measures
 
-{{< toggle "What defensive measures do you want to take regarding email artifacts?" >}}
+- **What defensive measures do you want to take regarding email artifacts?**
 
-![icon](/img/btl1/sharingan.gif)
+  ![icon](/img/btl1/sharingan.gif)
 
-> - **Sender:** Block if many phishing emails from same address; stop replies too.
-> - **Domain:** Block if fully malicious or spamming multiple mailboxes. Avoid big legit domains.
-> - **Server IP:** Block only if rogue/compromised server. Rarely used.
-> - **Subject line:** Block all emails with same phishing subject to catch multiples.
+  > - **Sender:** Block if many phishing emails from same address; stop replies too.
+  > - **Domain:** Block if fully malicious or spamming multiple mailboxes. Avoid big legit domains.
+  > - **Server IP:** Block only if rogue/compromised server. Rarely used.
+  > - **Subject line:** Block all emails with same phishing subject to catch multiples.
 
-{{< /toggle >}}
+- **What defensive measures do you want to take regarding web artifacts?**
 
-{{< toggle "What defensive measures do you want to take regarding web artifacts?" >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-![icon](/img/btl1/sharingan.gif)
+  > - **Malicious domain:** Block entire domain. Employees don’t need it.
+  > - **Compromised domain (not needed):** Block entire domain. Prevents risk.
+  > - **Compromised domain (needed):** Block only malicious URL. Keep legit pages accessible.
 
-> - **Malicious domain:** Block entire domain. Employees don’t need it.
-> - **Compromised domain (not needed):** Block entire domain. Prevents risk.
-> - **Compromised domain (needed):** Block only malicious URL. Keep legit pages accessible.
+- **What defensive measures do you want to take regarding file artifacts?**
 
-{{< /toggle >}}
+  ![icon](/img/btl1/sharingan.gif)
 
-{{< toggle "What defensive measures do you want to take regarding file artifacts?" >}}
-
-![icon](/img/btl1/sharingan.gif)
-
-> - **File hash:** Always block known hash in EDR. SHA256 preferred.
-> - **File name:** Only if extremely unique; otherwise use for alerts/watchlists.
-
-{{< /toggle >}}
+  > - **File hash:** Always block known hash in EDR. SHA256 preferred.
+  > - **File name:** Only if extremely unique; otherwise use for alerts/watchlists.

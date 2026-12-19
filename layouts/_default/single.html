@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="post">
-  <h1 class="page-title">{{ .Title }}</h1>
+  <h1 class="page-title">{{ with .Params.icon }}<img class="title-icon" src="{{ . | relURL }}" alt="">{{ end }}<span>{{ .Title }}</span></h1>
   {{ if eq .Section "posts" }}
   <div class="meta">🕒 {{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read{{ with .Params.categories }} · {{ range . }}<a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a> {{ end }}{{ end }}</div>
   {{ end }}
