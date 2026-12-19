@@ -1,15 +1,19 @@
 baseURL: "https://soysayf.github.io/"
 languageCode: en-us
-title: "CyberLog"
+title: "SoySayf"
 theme: PaperMod
 pagination:
   pagerSize: 8
 enableRobotsTXT: true
 
+taxonomies:
+  category: categories
+  tag: tags
+
 params:
   env: production
-  description: "Cybersecurity write-ups, CTFs, and research notes."
-  author: "Sayf"
+  description: "SoySayf - Cybersecurity Analyst. Write-ups, CTFs and research notes."
+  author: "SoySayf"
   defaultTheme: dark
   ShowReadingTime: true
   ShowCodeCopyButtons: true
@@ -17,8 +21,8 @@ params:
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
   homeInfoParams:
-    Title: "Hey, I'm Sayf"
-    Content: "Notes on cybersecurity: CTF write-ups, tooling, and things I learn along the way."
+    Title: "SoySayf"
+    Content: "Cybersecurity Analyst (for now). Write-ups, CTFs and notes on what I learn along the way."
   socialIcons:
     - name: github
       url: "https://github.com/soysayf"
@@ -27,10 +31,12 @@ params:
 
 menu:
   main:
-    - { identifier: posts, name: Posts, url: /posts/, weight: 10 }
-    - { identifier: tags, name: Tags, url: /tags/, weight: 20 }
-    - { identifier: search, name: Search, url: /search/, weight: 30 }
-    - { identifier: about, name: About, url: /about/, weight: 40 }
+    - { identifier: home, name: Home, url: /, weight: 10 }
+    - { identifier: categories, name: Categories, url: /categories/, weight: 20 }
+    - { identifier: tags, name: Tags, url: /tags/, weight: 30 }
+    - { identifier: timeline, name: Timeline, url: /archives/, weight: 40 }
+    - { identifier: search, name: Search, url: /search/, weight: 50 }
+    - { identifier: about, name: About Me, url: /about/, weight: 60 }
 
 outputs:
   home: [HTML, RSS, JSON]
@@ -39,4 +45,3 @@ markup:
   highlight:
     noClasses: false
     lineNos: false
-

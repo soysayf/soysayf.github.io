@@ -1,5 +1,6 @@
 ---
-title: "Welcome to CyberLog"
+title: "Welcome to SoySayf"
+categories: ["Meta"]
 date: 2026-12-19
 tags: ["meta"]
 summary: "First post: what this blog is about."

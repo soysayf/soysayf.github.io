@@ -1,7 +1,7 @@
 ---
-title: "About"
+title: "About Me"
 layout: "about"
 url: "/about/"
 ---
 
-Cybersecurity student writing about what I learn. Edit this page in `content/about.md`.
+I'm SoySayf, a Cybersecurity Analyst (for now). This blog is where I share write-ups, CTF notes and things I learn along the way.
