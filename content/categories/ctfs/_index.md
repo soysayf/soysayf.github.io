@@ -1,4 +1,4 @@
 ---
-title: "CTFs"
-weight: 4
+title: "CTF Writeups"
+weight: 3
 ---

@@ -1,4 +1,4 @@
 ---
-title: "Labs"
+title: "Lab Writeups"
 weight: 2
 ---
