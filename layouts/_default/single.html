@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="post">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ if eq .Section "posts" }}
+  <div class="meta">🕒 {{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read{{ with .Params.categories }} · {{ range . }}<a href="{{ "categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a> {{ end }}{{ end }}</div>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{ with .Params.tags }}<div class="tags">{{ range . }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}</div>{{ end }}
+</article>
+{{ end }}

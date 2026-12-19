@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $pag := .Paginate (where site.RegularPages "Section" "posts") }}
+{{ partial "postlist.html" $pag.Pages }}
+<nav class="pager">
+  {{ if $pag.HasPrev }}<a href="{{ $pag.Prev.URL }}">← Newer</a>{{ end }}
+  {{ if $pag.HasNext }}<a href="{{ $pag.Next.URL }}">Older →</a>{{ end }}
+</nav>
+{{ end }}

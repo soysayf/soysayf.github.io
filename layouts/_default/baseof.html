@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+  <aside id="sidebar">
+    <a class="avatar" href="{{ "/" | relURL }}">
+      {{ with site.Params.avatar }}<img src="{{ . | relURL }}" alt="avatar">{{ else }}<span>{{ upper (substr site.Title 0 1) }}</span>{{ end }}
+    </a>
+    <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <p class="tagline">{{ site.Params.tagline }}</p>
+    <nav>
+      <ul>
+        {{ $cur := . }}
+        {{ range site.Menus.main }}
+        <li class="{{ if or ($cur.IsMenuCurrent "main" .) ($cur.HasMenuCurrent "main" .) }}active{{ end }}"><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    <div class="social">
+      {{ range site.Params.social }}<a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}">{{ .name }}</a>{{ end }}
+    </div>
+  </aside>
+  <div id="main">
+    <header id="topbar">
+      <span class="crumb">{{ if .IsHome }}Posts{{ else }}<a href="{{ "/" | relURL }}">Home</a> / {{ .Title }}{{ end }}</span>
+      <input id="search" type="search" placeholder="Search..." autocomplete="off">
+    </header>
+    <ul id="results" hidden></ul>
+    <main id="content">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer>© {{ now.Year }} {{ site.Title }}. Some rights reserved.</footer>
+  </div>
+  <script>window.SEARCH_INDEX="{{ "index.json" | relURL }}";</script>
+  <script src="{{ "js/search.js" | relURL }}"></script>
+</body>
+</html>

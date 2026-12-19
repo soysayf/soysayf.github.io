@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1 class="page-title">Timeline</h1>
+{{ range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
+<h2 class="year">{{ .Key }}</h2>
+<ul class="timeline">
+  {{ range .Pages }}<li><time>{{ .Date.Format "Jan 2" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+</ul>
+{{ end }}
+{{ end }}

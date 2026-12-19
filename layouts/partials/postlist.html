@@ -1,0 +1,7 @@
+{{ range . }}
+<article class="post-card">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Summary | plainify | truncate 200 }}</p>
+  <div class="meta">🕒 {{ .Date.Format "Jan 2, 2006" }}{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}</div>
+</article>
+{{ end }}

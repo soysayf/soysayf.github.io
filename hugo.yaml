@@ -1,7 +1,6 @@
 baseURL: "https://soysayf.github.io/"
 languageCode: en-us
 title: "SoySayf"
-theme: PaperMod
 pagination:
   pagerSize: 8
 enableRobotsTXT: true
@@ -11,23 +10,12 @@ taxonomies:
   tag: tags
 
 params:
-  env: production
   description: "SoySayf - Cybersecurity Analyst. Write-ups, CTFs and research notes."
-  author: "SoySayf"
-  defaultTheme: dark
-  ShowReadingTime: true
-  ShowCodeCopyButtons: true
-  ShowToc: true
-  ShowPostNavLinks: true
-  ShowBreadCrumbs: true
-  homeInfoParams:
-    Title: "SoySayf"
-    Content: "Cybersecurity Analyst (for now). Write-ups, CTFs and notes on what I learn along the way."
-  socialIcons:
-    - name: github
-      url: "https://github.com/soysayf"
-    - name: linkedin
-      url: "https://www.linkedin.com/in/soysayf"
+  tagline: "Cybersecurity Analyst"
+  # avatar: /img/avatar.png   (put an image in static/img/ and uncomment)
+  social:
+    - { name: github, url: "https://github.com/soysayf" }
+    - { name: linkedin, url: "https://www.linkedin.com/in/sayfeddinebensalah/" }
 
 menu:
   main:
@@ -35,13 +23,12 @@ menu:
     - { identifier: categories, name: Categories, url: /categories/, weight: 20 }
     - { identifier: tags, name: Tags, url: /tags/, weight: 30 }
     - { identifier: timeline, name: Timeline, url: /archives/, weight: 40 }
-    - { identifier: search, name: Search, url: /search/, weight: 50 }
-    - { identifier: about, name: About Me, url: /about/, weight: 60 }
+    - { identifier: about, name: About Me, url: /about/, weight: 50 }
 
 outputs:
-  home: [HTML, RSS, JSON]
+  home: [HTML, JSON]
 
 markup:
   highlight:
-    noClasses: false
-    lineNos: false
+    noClasses: true
+    style: monokai
