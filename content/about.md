@@ -4,4 +4,4 @@ layout: "about"
 url: "/about/"
 ---
 
-Hey! I'm Sayf, a Cybersecurity Analyst, Bug Bounty Enthusiast, and CTF Player.
+Hey! I'm Sayf (aka soysayf), a Cybersecurity Analyst, Bug Bounty Enthusiast, and CTF Player.
