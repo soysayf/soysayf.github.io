@@ -49,3 +49,9 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5rem}
 .cat ul{list-style:none;margin:0;padding:0;background:#27282b}
 .cat li{padding:.9rem 1.5rem .9rem 2.6rem;border-top:1px solid #3f4044}
 .cat .empty{color:var(--muted);font-size:.9rem}
+.cat[open]>summary::after{transform:rotate(90deg)}
+.cat:not([open])>summary::after{transform:none}
+.cat li .sub summary{display:flex;align-items:center;gap:.8rem;cursor:pointer;list-style:none}
+.cat .sub summary::after{content:"\203A";margin-left:auto;font-size:1.4rem;color:#ccc}
+.cat .sub[open] summary::after{transform:rotate(90deg)}
+.cat .sub ul{margin-top:.6rem}

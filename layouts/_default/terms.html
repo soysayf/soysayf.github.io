@@ -1,17 +1,29 @@
 {{ define "main" }}
 <h1 class="page-title">{{ .Title }}</h1>
 {{ if eq .Data.Plural "categories" }}
-{{ range .Pages.ByWeight }}
-<details class="cat">
-  <summary>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    <span>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</span>
-  </summary>
-  <ul>
-    {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ else }}<li class="empty">No posts yet</li>{{ end }}
-  </ul>
-</details>
+{{ $all := .Pages }}
+{{ range where $all.ByWeight "Params.parent" nil }}
+  {{ $slug := path.Base .RelPermalink }}
+  {{ $subs := where $all "Params.parent" $slug }}
+  {{ $posts := .Pages }}
+  {{ range $subs }}{{ $posts = complement .Pages $posts }}{{ end }}
+  <details class="cat">
+    <summary>
+      {{ partial "folder.html" }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span>{{ with len $subs }}{{ . }} {{ if eq . 1 }}category{{ else }}categories{{ end }}, {{ end }}{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</span>
+    </summary>
+    <ul>
+      {{ range $subs }}
+      <li><details class="sub">
+        <summary>{{ partial "folder.html" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</span></summary>
+        <ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ else }}<li class="empty">No posts yet</li>{{ end }}</ul>
+      </details></li>
+      {{ end }}
+      {{ range $posts }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      {{ if and (not $subs) (not $posts) }}<li class="empty">No posts yet</li>{{ end }}
+    </ul>
+  </details>
 {{ end }}
 {{ else }}
 <ul class="terms">
