@@ -63,3 +63,5 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5rem}
 .toggle{margin:.4rem 0}.toggle summary{cursor:pointer;font-weight:600;color:var(--head);padding:.3rem 0}.toggle summary strong{font-weight:600}.toggle>div{padding-left:1.2rem}
 
 .post .page-title{display:flex;align-items:center;gap:1rem;line-height:1.3}.title-icon{height:72px;width:auto;flex:none}
+
+.prose p:has(>img[alt=icon]){float:left;clear:left;margin:0 .9rem .5rem 0}.prose p:has(>img[alt=icon]) img{margin:0}.prose p:has(>img[alt=icon])+blockquote{display:flow-root;margin-top:0;min-height:64px}
