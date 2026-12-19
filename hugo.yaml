@@ -9,7 +9,7 @@ enableRobotsTXT: true
 params:
   env: production
   description: "Cybersecurity write-ups, CTFs, and research notes."
-  author: "Mazen"
+  author: "Sayf"
   defaultTheme: dark
   ShowReadingTime: true
   ShowCodeCopyButtons: true
@@ -17,7 +17,7 @@ params:
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
   homeInfoParams:
-    Title: "Hey, I'm Mazen"
+    Title: "Hey, I'm Sayf"
     Content: "Notes on cybersecurity: CTF write-ups, tooling, and things I learn along the way."
   socialIcons:
     - name: github
