@@ -55,3 +55,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1.5rem}
 .cat .sub summary::after{content:"\203A";margin-left:auto;font-size:1.4rem;color:#ccc}
 .cat .sub[open] summary::after{transform:rotate(90deg)}
 .cat .sub ul{margin-top:.6rem}
+
+.prose img[alt=pageicon]{width:120px;display:block}
+.prose img[alt=icon]{width:64px;height:64px;object-fit:contain;display:block;margin:.5rem 0}
+.prose table{border-collapse:collapse}.prose td,.prose th{border:1px solid var(--line);padding:.35rem .7rem}

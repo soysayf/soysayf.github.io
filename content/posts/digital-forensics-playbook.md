@@ -1,0 +1,250 @@
+---
+title: "Digital Forensics Playbook: L Edition"
+date: 2026-12-19
+categories: ["Notes", "BTL1 Notes"]
+tags: ["btl1", "forensics"]
+summary: "Identification, preservation, collection, examination and analysis of digital evidence."
+---
+
+![pageicon](/img/btl1/page-df.png)
+
+### Identification
+
+![icon](/img/btl1/c6e8259.png)
+
+> L: Hmm… we must first know the system. The file structure… it will reveal its secrets.  
+
+- **Identify a file system of a storage device using FTK Imager.**
+
+  1. We need to click on File > Add Evidence Item.
+  1. When asked for the source evidence type, we want to select Image File.
+  1. We’re going to open the file disk2.img, then click Finish.
+  1. The system this image file was taken from is using NTFS.
+### Preservation
+
+![icon](/img/btl1/c913ac6.png)
+
+> L: Evidence must not be touched carelessly. Hashes… they are the truth.  
+
+- **Generate hashes. (Windows)**
+
+  - `Get-FileHash <file> -Alogrithm <algorithm>` (Windows Powershell)
+- **Generate hashes. (Linux)**
+
+  - `md5sum/sha256sum/sha1sum <file>` (Linux)
+    retrieve the hash values of text strings using the command `echo -n <text> | md5sum/sha256sum/sha1sum` (Linux)
+
+- **Change ownership of a file. (Linux)**
+
+  `chown [options] new_owner[:new_group] file(s)`
+
+### Collection
+
+![icon](/img/btl1/c0b6909.png)
+
+> L: We gather every trace… every memory… everything the user leaves behind… quietly.  
+
+- **Dump memory of a process using Proc Dump. (Windows)**
+
+  1. Search for 'PowerShell' in the Start menu, right-click Windows PowerShell, and select Run as Administrator.
+  1. `Get-Process` / `Get-Process | findstr -I <string>` (Find the PID of the process that you want to dump its memory)
+  1. Use ProcDump to create a full memory dump of the process. Run the command`.\procdump.exe -ma 1688`
+- **Force-collect browser files from user profiles usingBrowser History Capturer (BHC). (Windows)**
+
+  Steps:
+
+  1. Select **User Profile**
+  1. Leave **Browser/Data boxes checked**
+  1. Click **Capture**
+  1. Files saved in **Capture folder**
+- **Dump memory using FTK Imager.**
+
+  1. Open FTK Imager
+  1. Go to File > Capture Memory.
+  1. For the Destination path, we can simply set this as the Desktop!
+- **Get a disk image using FTK Imager.**
+
+  1. Launch FTK Imager
+  1. File > Create Disk Image
+  1. We'll be asked to select the Source Evidence Type. (For this example will be a Physical Drive.)
+  1. Select the drive to be imaged. (For this example we want to select the drive that is 21 GB in volume.)
+  1. Next, choose the file’s output destination. Click **Add** and set the format to **.E01**, a file type used by forensic analysis tools like **EnCase**.
+  1. You'll be asked to provide details about the case. (You can  leave this blank, but feel free to fill it out if you want!)
+  1. And finally, we're asked to select the output location and output filename.
+  1. After creating the disk image, FTK Imager provides hash values to verify integrity and detect any future tampering or corruption.
+- **Gollect artifacts using KAPE.**
+
+  1. Click the toggle box for 'Use Target options’
+  1. Target source - Click the ... and select the C drive of the host
+  1. Target destination - Click the ... and select the Desktop, then make a new folder called 'output' and select it
+  1. Click the Execute button in the bottom right-hand corner!
+  1. We'll get a warning prompt about overwriting data, we can just click OK. When KAPE has finished you'll see a completion window.
+  1. Close this command prompt, and close gkape. Inside the output folder we can follow the sub-folders to find the artifacts KAPE has retrieved for us.
+### Examination
+
+![icon](/img/btl1/c12ebec.png)
+
+> L: Look closely… every detail matters. Deleted files… hidden logs… metadata… they all speak.  
+
+- **Retrieve metadata. (Windows)**
+
+  - Right-click on file → Properties → Details tab → useful information including the author when the file was created, last saved etc.
+- **Retrieve metadata. (Linux)**
+
+  - `ls -lisap <file> ` and `stat <file>`
+  - `exiftool <filename>`
+- **Retrieve deleted files using scalpel. (Linux)**
+
+  1. Edit `/etc/scalpel/scalpel.conf` to enable recovery of specific files (e.g., Word or JPG) using a text editor like **nano** or **vim**.
+  1. **Uncomment the file types you want to recover** by removing the `#` at the start of the relevant lines in the config file. This activates detection for those file types.
+  1. **Run Scalpel** with:
+     ```
+     scalpel-o <output_directory> <disk_image_file>
+     ```
+
+     - `o <output_directory>` – directory for recovered files (must be empty or new)
+     - `<disk_image_file>` – disk image to scan
+     - Example:
+       ```
+       scalpel-o /root/Desktop/ScalpelOutput DiskImage1.img
+       ```
+
+### Analysis
+
+![icon](/img/btl1/c5e055f.png)
+
+> L: Yes… patterns… behavior… timelines… it is all connected. We must see it… clearly.  
+
+- **Analyze LNK files Windows File Analyzer. (Windows)**
+
+  - LNK files are used by the Windows OS to link one file to another, which is how we can have application shortcuts that work as a redirector
+  - They can be found at: `C:\Users\$USER$\AppData\Roaming\Microsoft\Windows\Recent`
+  - To analyze them: Open WFA → File → Analyze Shortcuts → Chooshe the folder → Ok
+- **Analyze Prefetch files PECmd. (Windows)**
+
+  - Prefetch files reveal a program’s name, executable path, last run time, and installation date.
+  - They can be found at: `C:\Windows\Prefetch`
+  - To analyze them open CMD in the PCEmd.exe folder and run this command: `PCEmd -f “insert path to the prefetch file here”`
+- **Analyze Jump List files using JumpListExplorer. (Windows)**
+
+  - Windows Jump Lists store taskbar-pinned app data—file paths, timestamps, and AppIDs—in automaticDestination-ms and customDestination-ms files.
+  - They can be found at: `C:\Users\% USERNAME%\AppData\ Roaming\Microsoft\Windows\Recent\AutomaticDestinations C:\Users\%USERNAME%\AppData\ Roaming\Microsoft\Windows\Recent\CustomDestinations`
+  - To analyze them: Open JumpList Explorer → File → Select Jump List files → Open
+- **Analyze captured browser data using Browser History Viewer (BHV).(Windows)**
+
+  - Load data via:`File → Load History → Load history captured using BHC`
+  - **Pane 1 – Data Tabs:** Shows website history, cached images, and cached web pages with URL, title, visit date, visit count, and browser used.
+**Pane 2 – Activity Graph:** Displays the number of website visits per month.
+**Pane 3 – Filters:** Allows filtering by keyword, date, or browser.
+- **Analyze logon events using Windows Event Viewer. (Windows)**
+
+  - **Log Location:**
+    `C:\Windows\System32\winevt\Logs\Security.evtx`
+
+  - **Key Event IDs**
+    - **4624** – Successful logon
+    - **4672** – Admin/special logon
+    - **4625** – Failed logon
+    - **4634** – Logoff
+  - **Important Fields**
+    - **Logon Type** → how login occurred (2=Interactive, 3=Network, 7=Unlock)
+    - **Logon ID** → unique session ID (match login ↔ logoff)
+    - **Timestamp** → when event occurred
+  - **4625 Common Failure Codes**
+    - **0xC0000064** – User doesn't exist
+    - **0xC000006A** – Wrong password
+    - **0xC0000072** – Account disabled
+    - **0xC0000234** – Account locked
+- **Analyze recycle bin using CMD, RBCmcd and CSVQuickViewer. (Windows)**
+
+  - On Windows 10, we can find the Recycle Bin directory for all users located at `C:\$Recycle.Bin`
+  - We need to use `dir /a` as the folders are hidden by default
+  - Find SID → username: `wmic useraccount get name,SID`
+  - Using `dir /a` again, we can list all of the hidden contents. ($R files: deleted files, $I files: metadata)
+  - Analyze one file using RBCmd:`RBCmd.exe -f <I-file>`
+  - Analyze an entire folder using RBCmd: `RBCmd.exe -d . --csv <output_folder>` (The CSV file can be viewed using CSVQuickViewer)
+- **Analyze Passwd and Shadow. (Linux)**
+
+  - **/etc/passwd** – public (Readable by all, writable by root)
+    - Lists all users: **username, UID, GID, home, shell**
+    - Useful to spot hidden/extra accounts
+  - **/etc/shadow** – private
+    - Stores **encrypted passwords** + expiration info
+- **Analyze /var/lib and /var/log. (Linux)**
+
+  - **/var/lib/dpkg/status** → lists all installed packages
+    - `cat status | grep Package > packages.txt` : quick extraction
+  - **/var/log** – System & service logs
+    - `auth.log` → user logins
+    - `btmp` / `faillog` → failed logins
+    - `dpkg.log` → package install/removal
+    - `cron` → scheduled jobs (potential persistence)
+    - `secure` → auth & sudo activity
+    - `apache2/access.log` → client IP, resource, method, user-agent, timestamp, response code, file size
+- **Analyze User Files. (Linux)**
+
+  - `.bash_history`
+    - Location: `~/.bash_history`
+    - Stores **user command history**
+  - Hidden Files
+    - View with: `ls -a`
+  - Steganography
+    - **Hiding data inside other files** (images, metadata).
+    - Using cat: `cat image.jpg secret.zip > newimage.jpg` (ZIP inside image)
+    - Using Steghide:
+      - `steghide embed -cf image.jpg -ef secret.txt`
+      - `steghide extract -sf image.jpg`
+    - Using exiftool:
+      - `exiftool -Comment="secret" image.jpg`
+- **Analyze memory using the Volatility framework.**
+
+  1. Identify profile
+     - `volatility -f memdump.mem imageinfo`
+  1. Process Analysis
+     - `volatility -f memdump.mem --profile=PROFILE pslist` → list processes
+     - `pstree` → process tree
+     - `psscan` → hidden/malware processes
+     - `psxview` → combines pslist + psscan
+     - `procdump -p PID` → dump process to file
+     - `cmdline -p PID` → command-line args
+  1. Network & Timeline
+     - `netscan` → active/closed network connections
+     - `timeliner` → timeline of events
+​
+  1. Files & Browsing
+     - `filescan` → list files in memory
+     - `dumpfiles -n --dump-dir=./` → extract files
+     - `iehistory` → Internet Explorer/Edge browsing history
+
+
+
+
+​
+- **Analyze memory using the Volatility 3 Workbench GUI.**
+
+  1. Launch `VolatilityWorkbench.exe`
+  1. **Browser Image** → select memory dump
+  1. Choose **Platform (OS)** and **command/plugin**
+  1. View results → **Copy** or **Save to file**
+- **Analyze disks using Autopsy.**
+
+  1. `New Case` → name + base directory
+  1. Add **Data Source** → `Disk Image or VM File` (.E01, etc.)
+  1. Run **Ingest Modules**:
+     - Recent Activity
+     - File Type Identification
+     - Embedded File Extractor
+     - Exif Parser
+     - Email Parser
+     - Encryption Detection
+  **Analyzing Results:**
+
+  - **Volumes:** check partitions, filesystem, size, allocated/unallocated space
+  - **File Browsing:** browse volume in **read-only mode**
+  - **Web History:** view sites visited, browser, timestamps
+  - **Recycle Bin:** see deleted files, user, deletion time → export for evidence
+
+
+  - **Installed Programs:** identify software + install dates
+  - **Accounts > Email:** analyze emails for sender, recipient, timestamp, subject, server IP
+

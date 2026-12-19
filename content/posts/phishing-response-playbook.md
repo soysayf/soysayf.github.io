@@ -6,9 +6,13 @@ tags: ["btl1", "phishing"]
 summary: "A step-by-step playbook for analyzing a phishing email: email, web and file artifacts, then defensive measures."
 ---
 
+![pageicon](/img/btl1/page-ph.png)
+
 ## Email Artifacts
 
 - **Brief description of how the email looks, and what it is trying to do.**
+
+  ![icon](/img/btl1/sharingan.gif)
 
   > Open the email and read it quickly. Pick one category and write a short sentence.
   >
@@ -21,25 +25,37 @@ summary: "A step-by-step playbook for analyzing a phishing email: email, web and
 - **What is the subject line?**
 - **Who are the recipients?**
 
+  ![icon](/img/btl1/sharingan.gif)
+
   > Copy exactly what is in the From, Subject and To lines at the top.
 
 - **What is the reply-to address? (if present)**
+
+  ![icon](/img/btl1/sharingan.gif)
 
   > Check full headers for Reply-To. If none, write “none”.
 
 - **What is the date and time the email was sent? (convert from your timezone to UTC)**
 
+  ![icon](/img/btl1/sharingan.gif)
+
   > Find the Date line in headers, then use Google “time to UTC converter”.
 
 - **What is the sending server IP?**
+
+  ![icon](/img/btl1/sharingan.gif)
 
   > Right-click email → View full headers / message source. Scroll to bottom Received lines and take the first “from” IP.
 
 - **What is the reverse DNS result of the IP?**
 
+  ![icon](/img/btl1/sharingan.gif)
+
   > Copy the IP → go to [WhatIsMyIPAddress](https://www.whatismyipaddress.com/reverse-ip) → paste and search.
 
 - **What analysis have you done?**
+
+  ![icon](/img/btl1/sharingan.gif)
 
   > Copy the email header → go to [MXToolbox](https://mxtoolbox.com/EmailHeaders.aspx) → paste and analyze. Write what you see.
 
@@ -49,13 +65,19 @@ summary: "A step-by-step playbook for analyzing a phishing email: email, web and
 
 - **What is the full URL?**
 
+  ![icon](/img/btl1/sharingan.gif)
+
   > Hover over every blue link (do NOT click) → right-click → Copy link address.
 
 - **What is the root domain?**
 
+  ![icon](/img/btl1/sharingan.gif)
+
   > Take only the main part (example: `amazonupdates.sytes.net` → root = `sytes.net`).
 
 - **What analysis have you done?**
+
+  ![icon](/img/btl1/sharingan.gif)
 
   > Paste the URL into one or more of these:
   >
@@ -73,15 +95,21 @@ summary: "A step-by-step playbook for analyzing a phishing email: email, web and
 
 - **What is the full file name, including file type?**
 
+  ![icon](/img/btl1/sharingan.gif)
+
   > Right-click attachment → Properties → copy the exact name.
 
 - **What is the SHA256 hash value of the file?**
+
+  ![icon](/img/btl1/sharingan.gif)
 
   > Save the file safely (sandbox) → go to VirusTotal → File tab → upload → copy the SHA256 number.
   >
   > Or use the command `Get-FileHash <file> -Algorithm SHA256`
 
 - **What analysis have you done?**
+
+  ![icon](/img/btl1/sharingan.gif)
 
   > Import the file into one or more of these:
   >
@@ -98,6 +126,8 @@ summary: "A step-by-step playbook for analyzing a phishing email: email, web and
 
 - **What defensive measures do you want to take regarding email artifacts?**
 
+  ![icon](/img/btl1/sharingan.gif)
+
   > - **Sender:** Block if many phishing emails from same address; stop replies too.
   > - **Domain:** Block if fully malicious or spamming multiple mailboxes. Avoid big legit domains.
   > - **Server IP:** Block only if rogue/compromised server. Rarely used.
@@ -105,11 +135,15 @@ summary: "A step-by-step playbook for analyzing a phishing email: email, web and
 
 - **What defensive measures do you want to take regarding web artifacts?**
 
+  ![icon](/img/btl1/sharingan.gif)
+
   > - **Malicious domain:** Block entire domain. Employees don’t need it.
   > - **Compromised domain (not needed):** Block entire domain. Prevents risk.
   > - **Compromised domain (needed):** Block only malicious URL. Keep legit pages accessible.
 
 - **What defensive measures do you want to take regarding file artifacts?**
+
+  ![icon](/img/btl1/sharingan.gif)
 
   > - **File hash:** Always block known hash in EDR. SHA256 preferred.
   > - **File name:** Only if extremely unique; otherwise use for alerts/watchlists.
