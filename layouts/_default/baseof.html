@@ -20,7 +20,7 @@
       <ul>
         {{ $cur := . }}
         {{ range site.Menus.main }}
-        <li class="{{ if or ($cur.IsMenuCurrent "main" .) ($cur.HasMenuCurrent "main" .) }}active{{ end }}"><a href="{{ .URL }}">{{ .Name }}</a></li>
+        <li class="{{ if eq $cur.RelPermalink (.URL | relURL) }}active{{ end }}"><a href="{{ .URL }}">{{ .Name }}</a></li>
         {{ end }}
       </ul>
     </nav>

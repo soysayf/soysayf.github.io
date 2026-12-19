@@ -1,8 +1,23 @@
 {{ define "main" }}
 <h1 class="page-title">{{ .Title }}</h1>
+{{ if eq .Data.Plural "categories" }}
+{{ range .Pages.ByWeight }}
+<details class="cat">
+  <summary>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</span>
+  </summary>
+  <ul>
+    {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ else }}<li class="empty">No posts yet</li>{{ end }}
+  </ul>
+</details>
+{{ end }}
+{{ else }}
 <ul class="terms">
-  {{ range .Pages.ByWeight }}
+  {{ range .Pages.ByTitle }}
   <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span>{{ len .Pages }}</span></li>
   {{ end }}
 </ul>
+{{ end }}
 {{ end }}
