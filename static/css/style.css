@@ -6,9 +6,9 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .avatar{width:96px;height:96px;border-radius:50%;border:2px solid #555;display:flex;align-items:center;justify-content:center;background:#333;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;object-position:35% 15%}
 .avatar span{font-size:3rem;font-weight:600;color:#ddd}
-.site-title{margin:1.2rem 0 1.5rem;font-size:1.3rem;font-weight:700;color:#d6d6d6}
+.site-title{margin:1.2rem 0 0;font-size:1.3rem;font-weight:700;color:#d6d6d6}
 .site-title:hover{text-decoration:none}
-.tagline{margin:.4rem 0 1.5rem;font-size:.85rem;font-style:italic;color:var(--muted);text-align:center}
+.tagline{margin:.2rem 0 1.5rem;font-size:.9rem;color:var(--muted);text-align:center}
 #sidebar nav{width:100%}#sidebar ul{list-style:none;margin:0;padding:0}
 #sidebar li{border-right:3px solid transparent;text-align:center;margin:.2rem 0}
 #sidebar li a{display:block;padding:.55rem 0;color:#868686;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
