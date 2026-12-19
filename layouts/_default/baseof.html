@@ -13,7 +13,7 @@
       {{ with site.Params.avatar }}<img src="{{ . | relURL }}" alt="avatar">{{ else }}<span>{{ upper (substr site.Title 0 1) }}</span>{{ end }}
     </a>
     <a class="site-title" href="{{ "/" | relURL }}">{{ site.Title }}</a>
-    <p class="tagline">{{ site.Params.tagline }}</p>
+    {{ with site.Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
     <nav>
       <ul>
         {{ $cur := . }}

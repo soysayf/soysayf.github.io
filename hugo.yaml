@@ -11,7 +11,6 @@ taxonomies:
 
 params:
   description: "SoySayf - Cybersecurity Analyst. Write-ups, CTFs and research notes."
-  tagline: "Cybersecurity Analyst"
   avatar: /img/avatar.webp
   social:
     - { name: github, url: "https://github.com/soysayf" }
