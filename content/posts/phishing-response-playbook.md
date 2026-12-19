@@ -1,0 +1,115 @@
+---
+title: "Break the Genjutsu: Phishing Response Playbook"
+date: 2026-12-19
+categories: ["Notes", "BTL1 Notes"]
+tags: ["btl1", "phishing"]
+summary: "A step-by-step playbook for analyzing a phishing email: email, web and file artifacts, then defensive measures."
+---
+
+## Email Artifacts
+
+- **Brief description of how the email looks, and what it is trying to do.**
+
+  > Open the email and read it quickly. Pick one category and write a short sentence.
+  >
+  > - Recon → wants a reply or just says hello (no link, no file)
+  > - Credential Harvester → asks you to click a link and log in
+  > - Malicious Attachment → has a file to open and scares you into clicking it
+  > - Spam → random ads, bitcoin, newsletter or “make money”
+
+- **What is the sending address?**
+- **What is the subject line?**
+- **Who are the recipients?**
+
+  > Copy exactly what is in the From, Subject and To lines at the top.
+
+- **What is the reply-to address? (if present)**
+
+  > Check full headers for Reply-To. If none, write “none”.
+
+- **What is the date and time the email was sent? (convert from your timezone to UTC)**
+
+  > Find the Date line in headers, then use Google “time to UTC converter”.
+
+- **What is the sending server IP?**
+
+  > Right-click email → View full headers / message source. Scroll to bottom Received lines and take the first “from” IP.
+
+- **What is the reverse DNS result of the IP?**
+
+  > Copy the IP → go to [WhatIsMyIPAddress](https://www.whatismyipaddress.com/reverse-ip) → paste and search.
+
+- **What analysis have you done?**
+
+  > Copy the email header → go to [MXToolbox](https://mxtoolbox.com/EmailHeaders.aspx) → paste and analyze. Write what you see.
+
+---
+
+## Web Artifacts
+
+- **What is the full URL?**
+
+  > Hover over every blue link (do NOT click) → right-click → Copy link address.
+
+- **What is the root domain?**
+
+  > Take only the main part (example: `amazonupdates.sytes.net` → root = `sytes.net`).
+
+- **What analysis have you done?**
+
+  > Paste the URL into one or more of these:
+  >
+  > - URLScan
+  > - VirusTotal (URL tab)
+  > - AbuseIPDB
+  > - URLHaus
+  > - URL2PNG (screenshot)
+  >
+  > Write what you see.
+
+---
+
+## File Artifacts
+
+- **What is the full file name, including file type?**
+
+  > Right-click attachment → Properties → copy the exact name.
+
+- **What is the SHA256 hash value of the file?**
+
+  > Save the file safely (sandbox) → go to VirusTotal → File tab → upload → copy the SHA256 number.
+  >
+  > Or use the command `Get-FileHash <file> -Algorithm SHA256`
+
+- **What analysis have you done?**
+
+  > Import the file into one or more of these:
+  >
+  > - Talos Intelligence
+  > - VirusTotal
+  > - Joe's Sandbox
+  > - Hybrid Analysis
+  >
+  > Write the result.
+
+---
+
+## Defensive Measures
+
+- **What defensive measures do you want to take regarding email artifacts?**
+
+  > - **Sender:** Block if many phishing emails from same address; stop replies too.
+  > - **Domain:** Block if fully malicious or spamming multiple mailboxes. Avoid big legit domains.
+  > - **Server IP:** Block only if rogue/compromised server. Rarely used.
+  > - **Subject line:** Block all emails with same phishing subject to catch multiples.
+
+- **What defensive measures do you want to take regarding web artifacts?**
+
+  > - **Malicious domain:** Block entire domain. Employees don’t need it.
+  > - **Compromised domain (not needed):** Block entire domain. Prevents risk.
+  > - **Compromised domain (needed):** Block only malicious URL. Keep legit pages accessible.
+
+- **What defensive measures do you want to take regarding file artifacts?**
+
+  > - **File hash:** Always block known hash in EDR. SHA256 preferred.
+  > - **File name:** Only if extremely unique; otherwise use for alerts/watchlists.
