@@ -23,6 +23,8 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
 
   Sampling (1:100)
 
+  ![screenshot](/img/btl1/fb270a.png)
+
 - **Set dataset and search from the first event.**
 
   - `index="botsv1" earliest=0`
@@ -32,6 +34,8 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
 - **Quickly find hosts, IPs, log sources.**
 
   - Use **Selected Fields** / **Interesting Fields**
+    ![screenshot](/img/btl1/535205.png)
+
 - **Search for a field with a specific value.**
 
   `search src="10.10.10.50" OR dst="10.10.10.50"`
@@ -54,6 +58,8 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
   | sort limit=5 time asc  # first 5 events
   ```
 
+  ![screenshot](/img/btl1/c09cb8.png)
+
 - **Stats – get counts, sums, averages, etc.**
 
   ```
@@ -61,11 +67,17 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
   | stats count by srcip | sort count desc   # most frequent first
   ```
 
+  ![screenshot](/img/btl1/0cd24b.png)
+
+  ![screenshot](/img/btl1/6a5c4f.png)
+
 - **Table – display only selected fields.**
 
   ```
   | table date, time, srcip, dstport, action, msg
   ```
+
+  ![screenshot](/img/btl1/32bdb5.png)
 
 - **Uniq / Dedup – show unique values or remove duplicates.**
 
@@ -74,15 +86,25 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
   | table action | dedup action  # remove duplicate actions
   ```
 
+  ![screenshot](/img/btl1/9e9560.png)
+
+  ![screenshot](/img/btl1/593b90.png)
+
 **Alerts**
 
 - **Create Alerts in Splunk.**
 
   1. Write your search → **Save As → Alert**
+     ![screenshot](/img/btl1/0df992.png)
+
   1. Set **Title & Description**
+     ![screenshot](/img/btl1/3f365d.png)
+
   1. Set **Permissions**: Private / Shared
   1. Choose **Alert Type**: Real-time / Scheduled
   1. Set **Trigger Actions**
+     ![screenshot](/img/btl1/a1a023.png)
+
 **Dashboards**
 
 - **Create a Dashboard in Splunk.**
@@ -92,6 +114,8 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
      - Use naming convention: `<group>_<object>_<description>`
        e.g., IT_report_FailedLogins
 
+       ![screenshot](/img/btl1/975196.png)
+
   1. **Add Report to Dashboard:**
      - Go to report → **Add to Dashboard**
      - Set:
@@ -99,9 +123,13 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
        - **Description** (optional)
        - **Permissions** (start as Private)
        - **Panel Title**
+       ![screenshot](/img/btl1/40aca2.png)
+
        - **Panel Powered By** (inline search or saved report)
   1. **Sharing & Viewing:**
      - Set dashboard as **Home Dashboard** for default view.
+       ![screenshot](/img/btl1/88af9a.png)
+
 ---
 
 ### Network Investigation
@@ -120,30 +148,48 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
   - **Filter by field values:**
     - `tcp.port == 80` → packets with source or destination port 80
     - `tcp.window_size_value >= 8000` → TCP packets with window size ≥ 8000 bytes
+      ![screenshot](/img/btl1/ad8ea6.png)
+
   - **Use logical operators:**
     - AND → `&&`
     - OR → `||`
     - NOT → `!`
+    ![screenshot](/img/btl1/666967.png)
+
 - **Follow streams to see full communication at once instead of individual packets. (HTTP requests → red, responses → blue)**
 
   - Right-click packet → **Follow > TCP/UDP/SSL/HTTP Stream**
+    ![screenshot](/img/btl1/ba2a4d.png)
+
 - **Set custom columns to quickly identify packets with specific values.**
 
   - Right-click a header field → **Apply as Column**
+    ![screenshot](/img/btl1/0b0280.png)
+
 - **Check Protocol Hierarchy to detect unusual protocols (e.g., unexpected FTP traffic) → possible data exfiltration.**
 
   - Go to the top menu → **Statistics → Protocol Hierarchy**
+    ![screenshot](/img/btl1/3316c2.png)
+
 - **Check Converstations to identify high-volume or suspicious traffic between hosts.**
 
   Go to the top menu → **Statistics → Conversations**
+
+  ![screenshot](/img/btl1/00d01d.png)
 
 - **Check Endpoints (More received than sent → likely downloading files) (More sent than received → likely uploading/backing up data)**
 
   Go to the top menu → **Statistics → Endpoints**
 
+  ![screenshot](/img/btl1/c756d7.png)
+
 - **Extract files transferred over network.**
 
   `File → Export Objects → HTTP / SMB / FTP`
+
+  ![screenshot](/img/btl1/d0510d.png)
+
+  ![screenshot](/img/btl1/5e4b2d.png)
 
 - **Convert Wireshark time format.**
 
@@ -166,21 +212,31 @@ summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, Powe
 
   `ipconfig /all`
 
+  ![screenshot](/img/btl1/f5fc4a.png)
+
 - **List running programs, PID, memory usage**
 
   `tasklist`
+
+  ![screenshot](/img/btl1/02f688.png)
 
 - **List process name, file path (good for spotting malware locations)**
 
   `wmic process get description, executablepath`
 
+  ![screenshot](/img/btl1/86d5cf.png)
+
 - **List all system users**
 
   `net user`
 
+  ![screenshot](/img/btl1/96889c.png)
+
 - **List administrator accounts**
 
   `net localgroup administrators`
+
+  ![screenshot](/img/btl1/04585b.png)
 
 - **List all services**
 
@@ -251,6 +307,10 @@ Get-NetIPAddress`
 → Setup
 → System
 → Forwarded Events`
+    ![screenshot](/img/btl1/5db4c6.png)
+
+    ![screenshot](/img/btl1/3ebb1f.png)
+
 - **Main Windows Log Types**
 
   | Log | Description |
@@ -287,6 +347,8 @@ Get-NetIPAddress`
   - `Event Viewer
 → Custom Views
 → Create Custom View`
+    ![screenshot](/img/btl1/cf10dc.png)
+
   - Options you can filter by:
     - Time range
     - Event level
