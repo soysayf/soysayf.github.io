@@ -1,5 +1,5 @@
 ---
 title: "Forensics"
 weight: 1
-parent: ctfs-jeopardy
+parent: ctfs
 ---
