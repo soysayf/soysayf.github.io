@@ -6,4 +6,4 @@ url: "/about/"
 
 Hola, I'm Sayf! 👋
 
-Cybersecurity Analyst by day 🛡️ Bug Bounty Hunter & CTF Player by night 🏴‍☠️
+Cybersecurity Analyst by day 🕵 Bug Bounty Hunter & CTF Player by night 🏴‍☠️
