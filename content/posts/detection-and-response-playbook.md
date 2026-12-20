@@ -2,7 +2,7 @@
 title: "Detection and Response Playbook: All Might Edition"
 icon: /img/btl1/page-dr.png
 date: 2026-12-19
-categories: ["notes", "notes-blue-teaming", "btl1-notes"]
+categories: ["notes", "btl1-notes"]
 tags: ["btl1", "detection"]
 summary: "SIEM, network and host investigation with Splunk, Wireshark, CMD, PowerShell and event logs."
 ---

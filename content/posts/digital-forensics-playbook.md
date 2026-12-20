@@ -2,7 +2,7 @@
 title: "Digital Forensics Playbook: L Edition"
 icon: /img/btl1/page-df.png
 date: 2026-12-19
-categories: ["notes", "notes-blue-teaming", "btl1-notes"]
+categories: ["notes", "btl1-notes"]
 tags: ["btl1", "forensics"]
 summary: "Identification, preservation, collection, examination and analysis of digital evidence."
 ---
