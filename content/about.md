@@ -4,6 +4,6 @@ layout: "about"
 url: "/about/"
 ---
 
-Hola, soy Sayf! 👋
+Hola, I'm Sayf! 👋
 
-I'm a Cybersecurity Analyst by day and a Bug Bounty Hunter & CTF Player by night. 
+Cybersecurity Analyst by day 🛡️ Bug Bounty Hunter & CTF Player by night 🏴‍☠️
