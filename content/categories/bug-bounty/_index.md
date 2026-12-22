@@ -1,4 +1,4 @@
 ---
 title: "Bug Bounty"
-weight: 2
+weight: 1
 ---
