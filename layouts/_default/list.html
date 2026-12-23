@@ -1,4 +1,11 @@
 {{ define "main" }}
 <h1 class="page-title">{{ .Title }}</h1>
-{{ partial "postlist.html" .Pages }}
+{{ $subs := slice }}{{ $all := slice }}
+{{ if eq .Type "categories" }}
+  {{ $all = (site.GetPage "/categories").Pages }}
+  {{ $subs = where $all.ByWeight "Params.parent" (path.Base .RelPermalink) }}
+{{ end }}
+{{ $posts := .Pages }}
+{{ range $subs }}{{ partial "catnode.html" (dict "node" . "all" $all) }}{{ $posts = complement .Pages $posts }}{{ end }}
+{{ with $posts }}{{ partial "postlist.html" . }}{{ end }}
 {{ end }}
