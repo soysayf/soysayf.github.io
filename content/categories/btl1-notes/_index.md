@@ -1,5 +1,5 @@
 ---
 title: "BTL1 Notes"
 weight: 1
-parent: notes
+parent: notes-blue-team
 ---
