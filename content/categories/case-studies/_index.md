@@ -1,4 +1,4 @@
 ---
 title: "Case Studies"
-weight: 1
+weight: 2
 ---
